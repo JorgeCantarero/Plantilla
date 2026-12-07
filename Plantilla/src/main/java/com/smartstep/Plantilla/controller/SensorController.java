@@ -3,8 +3,7 @@ package com.smartstep.Plantilla.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +18,9 @@ import com.smartstep.Plantilla.model.*;
 public class SensorController {
     @Autowired 
     SensorService sensorService;
+
+    @Autowired
+    MedicionService medicionService;
 
     //Devuelve todos los sensores
     @GetMapping("/sensores")
@@ -44,8 +46,17 @@ public class SensorController {
         }
     }
 
+    //Crea una medición para un sensor específico a partir de un JSON
+    @PostMapping(value = "/sensor/{sensorId}/mediciones", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Medicion> tomarMediciones(
+            @PathVariable int sensorId,
+            @RequestBody Medicion medicion) {
+        Medicion medicionCreada = medicionService.crearMedicionParaSensor(sensorId, medicion);
+        return ResponseEntity.status(HttpStatus.CREATED).body(medicionCreada);
+    }
 
     
 
    
+
 }
