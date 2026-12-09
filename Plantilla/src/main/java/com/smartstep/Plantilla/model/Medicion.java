@@ -4,6 +4,7 @@ import org.hibernate.annotations.ManyToAny;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import jakarta.annotation.Generated;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
@@ -12,8 +13,9 @@ import java.util.Date;
 
 @Entity
 public class Medicion {
-    @Id
+    @Id 
     private int id;
+    
     private double presion;
     private String fecha;
     @ManyToOne
