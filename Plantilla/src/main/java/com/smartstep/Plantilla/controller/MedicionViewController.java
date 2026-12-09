@@ -44,7 +44,7 @@ public class MedicionViewController {
 	}
 
 
-	/*---Devuelve el formulario para editar una Cuenta---*/
+	/*---Devuelve el formulario para editar una Medición---*/
 	@GetMapping("/editMedicion/{id}")
 	public String editMedicionView(@PathVariable("id") int id, Model model) {
 
