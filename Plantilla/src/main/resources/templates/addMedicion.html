@@ -1,0 +1,28 @@
+<html xmlns:th="https://www.thymeleaf.org">
+<head> 
+    <title>Anyadir Medicion</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link href="medicion.css" rel="stylesheet"/>
+</head>
+   
+<body>
+	<h1>Anyadir Medicion</h1>
+ 
+    <form th:action="@{/tomarMedicion}" th:object="${medicion}" th:method="post">
+    	<p>ID: <input type="text" th:field="${medicion.id}" /></p>
+        <p>Presion: <input type="text" th:field="${medicion.presion}" /></p>
+        <p>Fecha: <input type="text" th:field="${medicion.fecha}" /></p>
+        <p>Sensor:
+            <select name="sensorId" required>
+                <option value="" disabled selected>Selecciona un sensor</option>
+                <option th:each="sensor : ${sensores}"
+                        th:value="${sensor.id}"
+                        th:text="${sensor.id}"></option>
+            </select>
+        </p>
+        <p><input class="boton" type="submit" value="Crear Medicion" /> 
+        <input  class="boton" type="reset" value="Reset" /></p>
+    </form>
+    <a th:href="@{/}">Atrás</a>
+</body>
+</html>

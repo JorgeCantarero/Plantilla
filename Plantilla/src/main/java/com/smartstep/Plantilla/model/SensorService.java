@@ -11,6 +11,9 @@ public class SensorService {
     RepositorySensor repositorySensor;
 
     public void guardarSensor(Sensor sensor) {
+        if (repositorySensor.existsById(sensor.getId())) {
+            throw new RuntimeException("Ya existe un sensor con ese ID");
+        }
         repositorySensor.saveAndFlush(sensor);
     }
 
@@ -23,6 +26,9 @@ public class SensorService {
     }
 
     public void actualizarSensor(Sensor sensor) {
+        if (!repositorySensor.existsById(sensor.getId())) {
+            throw new RuntimeException("No se encontró el sensor");
+        }
         repositorySensor.save(sensor);
     }
 
