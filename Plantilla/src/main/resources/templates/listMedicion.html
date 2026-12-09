@@ -30,18 +30,20 @@
 							<th>Presion</th>
 							<th>Fecha</th>
 							<th>Sensor ID</th>
+							<th>Acciones</th>
 						</tr>
 					</thead>
 					<tbody>
-						<tr th:each="medicion : ${mediciones}">
+						<tr th:each="medicion : ${mediciones}"
+							th:attr="data-id=${medicion.id},data-presion=${medicion.presion},data-fecha=${medicion.fecha}">
 							<td th:text="${medicion.id}"></td>
                             <td th:text="${medicion.presion}"></td>
 							<td th:text="${medicion.fecha}"></td>
                             <td th:text="${medicion.sensor != null ? medicion.sensor.id : 'Sin sensor'}"></td>
 							<td>
 								<div class="btn-group">
-									<form th:method="DELETE"
-										th:action="@{/medicion/{id}(id=${medicion.id})}">
+									<form class="delete-form" th:method="DELETE"
+										th:action="@{/medicion}">
 										<input type="submit" class="delete btn btn-sm btn-danger"
 											value="Eliminar" />
 									</form>
@@ -60,12 +62,7 @@
 
 			</div>
 		</div>
-		<div th:if="${delete != null && delete}" class="alert alert-success">
-			<strong>OK </strong> La medicion ha sido eliminada correctamente.
-		</div>
-		<div th:if="${delete != null && !delete}" class="alert alert-danger">
-			<strong>Error </strong> Error eliminado la medicion.
-		</div>
+		<div id="delete-message" class="alert" role="status" aria-live="polite" hidden></div>
 		<div th:if="${update != null && update}" class="alert alert-success">
 			<strong>OK </strong> La medicion ha sido actualizada correctamente.
 		</div>
@@ -83,5 +80,55 @@
             <a class="btn btn-sm btn-primary" th:href="@{/}">Atrás</a>
 		</div>
 	</div>
+	<script>
+		document.querySelectorAll(".delete-form").forEach(function (form) {
+			form.addEventListener("submit", async function (event) {
+				event.preventDefault();
+
+				const row = form.closest("tr");
+				const message = document.getElementById("delete-message");
+				const id = Number(row.dataset.id);
+				const payload = {
+					id: id,
+					presion: Number(row.dataset.presion),
+					fecha: row.dataset.fecha,
+					sensor: null
+				};
+
+				try {
+					const unlinkResponse = await fetch(form.action, {
+						method: "PUT",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify(payload)
+					});
+					if (!unlinkResponse.ok) {
+						const details = await unlinkResponse.text();
+						throw new Error(details || `Error HTTP ${unlinkResponse.status}`);
+					}
+
+					const deleteResponse = await fetch(form.action, {
+						method: "DELETE",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify(payload)
+					});
+					if (!deleteResponse.ok) {
+						const details = await deleteResponse.text();
+						throw new Error(details || `Error HTTP ${deleteResponse.status}`);
+					}
+
+					row.remove();
+					message.textContent = "La medición se ha desvinculado del sensor y eliminado correctamente.";
+					message.classList.remove("alert-danger");
+					message.classList.add("alert-success");
+					message.hidden = false;
+				} catch (error) {
+					message.textContent = `No se pudo eliminar la medición: ${error.message}`;
+					message.classList.remove("alert-success");
+					message.classList.add("alert-danger");
+					message.hidden = false;
+				}
+			});
+		});
+	</script>
 </body>
 </html>
