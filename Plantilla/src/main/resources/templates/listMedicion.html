@@ -5,7 +5,7 @@
 <meta charset="UTF-8" />
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta name="viewport" content="width=device-width" />
-<title>Cuentas</title>
+<title>Mediciones</title>
 <!-- jQuery library -->
 <script
 	src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
@@ -18,7 +18,7 @@
 <body>
 	<div class="panel panel-default">
 		<div class="panel-heading">
-			<strong>Cuentas</strong>
+			<strong>Mediciones</strong>
 		</div>
 		<div class="panel-body">
 			<div class="table-responsive">
@@ -47,7 +47,7 @@
 									</form>
 
 									<form th:method="GET"
-										th:action="@{/editMedicion/{id}(id=${medicion.id})}">
+										th:action="@{/updateMedicion/{id}(id=${medicion.id})}">
 										<input type="submit" class="primary btn btn-sm btn-primary" 
 											value="Editar" />
 									</form>
