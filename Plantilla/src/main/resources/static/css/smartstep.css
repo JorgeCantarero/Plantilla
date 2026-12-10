@@ -1,0 +1,78 @@
+.smartstep-header {
+    width: 100%;
+    margin: 0 0 28px;
+    padding: 16px 20px;
+    background: #713e42;
+    color: #fff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: clamp(1.35rem, 4vw, 1.8rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(113, 62, 66, 0.16);
+}
+
+body {
+    background: linear-gradient(135deg, #fff3ed, #fffaf6 55%, #f9ebe4);
+    color: #4d3b38;
+}
+
+.panel-default {
+    border-color: #eadbd5;
+}
+
+.panel-default > .panel-heading,
+.panel-default > .panel-footer {
+    border-color: #eadbd5;
+    background-color: #fdeee7;
+    color: #713e42;
+}
+
+.table-bordered,
+.table-bordered > thead > tr > th,
+.table-bordered > tbody > tr > td {
+    border-color: #e8cfc4;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #fff8f4;
+}
+
+.table-hover > tbody > tr:hover {
+    background-color: #fdeee7;
+}
+
+.btn-success,
+.btn-primary {
+    border: 0;
+}
+
+.btn-success {
+    background-color: #a95d55;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background-color: #713e42;
+}
+
+.btn-primary {
+    background-color: #bc806f;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #966858;
+}
+
+.btn-danger {
+    border-color: #a95d55;
+    background-color: #a95d55;
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+    border-color: #713e42;
+    background-color: #713e42;
+}
+

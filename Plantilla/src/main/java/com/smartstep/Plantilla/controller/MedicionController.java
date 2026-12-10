@@ -38,8 +38,23 @@ public class MedicionController {
     }
 
     //Borra una medición con el id proporcionado
-    @DeleteMapping ("/medicion")
-   public ResponseEntity<?> deleteMedicion(@RequestBody Medicion medicion){
+    @DeleteMapping("/medicion/{id}")
+    public ResponseEntity<?> deleteMedicion(@PathVariable int id) {
+        try {
+            if (medicionService.obtenerMedicionPorId(id) == null) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body("La medición no existe");
+            }
+            medicionService.eliminarMedicion(id);
+            return ResponseEntity.ok().body("La medición se ha eliminado");
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError()
+                    .body("Error al eliminar la medición");
+        }
+    }
+
+    @DeleteMapping("/medicion")
+    public ResponseEntity<?> deleteMedicion(@RequestBody Medicion medicion) {
         try{
             medicionService.eliminarMedicion(medicion);
             return ResponseEntity.ok().body("La medición se ha eliminado");

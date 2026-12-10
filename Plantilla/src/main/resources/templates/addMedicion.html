@@ -4,9 +4,11 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link th:href="@{/css/medicion.css}" rel="stylesheet"/>
+    <link th:href="@{/css/smartstep.css}" rel="stylesheet"/>
 </head>
    
 <body>
+	<header class="smartstep-header">SmartStep</header>
 	<h1>Añadir Medicion</h1>
  
     <form th:action="@{/tomarMedicion}" th:object="${medicion}" th:method="post">

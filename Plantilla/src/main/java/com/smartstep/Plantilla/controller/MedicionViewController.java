@@ -45,10 +45,11 @@ public class MedicionViewController {
 
 
 	/*---Devuelve el formulario para editar una Medición---*/
-	@GetMapping("/editMedicion/{id}")
+	@GetMapping("/updateMedicion/{id}")
 	public String editMedicionView(@PathVariable("id") int id, Model model) {
 
 		model.addAttribute("medicion", medicionService.obtenerMedicionPorId(id));
+		model.addAttribute("sensores", sensorService.obtenerTodosLosSensores());
 		return "updateMedicion";
 	}
     

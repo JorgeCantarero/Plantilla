@@ -9,8 +9,8 @@ body {
     justify-content: center;
     margin: 0;
     padding: 48px 20px;
-    background: linear-gradient(135deg, #eef5ff, #f7f9fc 55%, #e8f4f1);
-    color: #233247;
+    background: linear-gradient(135deg, #fff3ed, #fffaf6 55%, #f9ebe4);
+    color: #4d3b38;
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
@@ -25,7 +25,7 @@ lu {
 h1 {
     margin-top: 0;
     margin-bottom: 10px;
-    color: #1d3553;
+    color: #713e42;
     font-size: clamp(1.8rem, 5vw, 2.4rem);
     text-align: center;
 }
@@ -33,7 +33,7 @@ h1 {
 h2 {
     margin-top: 0;
     margin-bottom: 22px;
-    color: #62748a;
+    color: #92766f;
     font-size: 1.05rem;
     font-weight: 500;
     text-align: center;
@@ -45,20 +45,20 @@ lu {
     margin-top: 0;
     margin-bottom: 0;
     padding: 24px;
-    border: 1px solid #e3eaf2;
+    border: 1px solid #eadbd5;
     border-radius: 16px;
     background-color: #fff;
-    box-shadow: 0 14px 36px rgba(34, 57, 84, 0.1);
+    box-shadow: 0 14px 36px rgba(113, 62, 66, 0.10);
     list-style: none;
 }
 
 lu li a {
     display: block;
     padding: 16px 18px;
-    border: 1px solid #dce7f1;
+    border: 1px solid #e8cfc4;
     border-radius: 10px;
-    background-color: #f7faff;
-    color: #2874bd;
+    background-color: #fff8f4;
+    color: #a95d55;
     font-size: 1.05rem;
     font-weight: 600;
     text-decoration: none;
@@ -67,12 +67,12 @@ lu li a {
 
 lu li a:hover {
     transform: translateY(-2px);
-    border-color: #9fc2e6;
-    background-color: #edf5ff;
+    border-color: #dba999;
+    background-color: #fdeee7;
 }
 
 lu li a:focus-visible {
-    outline: 3px solid rgba(52, 120, 200, 0.45);
+    outline: 3px solid rgba(169, 93, 85, 0.40);
     outline-offset: 3px;
 }
 

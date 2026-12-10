@@ -36,11 +36,23 @@ public class MedicionService {
     }
 
     public void actualizarMedicion(Medicion medicion) {
-        if (!repositoryMedicion.existsById(medicion.getId())) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "No se encontró la medición");
+        Medicion existente = repositoryMedicion.findById(medicion.getId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "No se encontró la medición"));
+
+        existente.setPresion(medicion.getPresion());
+        existente.setFecha(medicion.getFecha());
+
+        if (medicion.getSensor() == null) {
+            existente.setSensor(null);
+        } else {
+            Sensor sensor = repositorySensor.findById(medicion.getSensor().getId())
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND, "No se encontró el sensor"));
+            existente.setSensor(sensor);
         }
-        repositoryMedicion.save(medicion);
+
+        repositoryMedicion.saveAndFlush(existente);
     }
 
     public List<Medicion> obtenerTodasLasMediciones() {

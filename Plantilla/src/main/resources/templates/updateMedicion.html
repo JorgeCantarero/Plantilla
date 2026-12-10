@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>Editar Medicion</title>
+<link th:href="@{/css/medicion.css}" rel="stylesheet"/>
+<link th:href="@{/css/smartstep.css}" rel="stylesheet"/>
+</head>
+<body>
+	<header class="smartstep-header">SmartStep</header>
+	<h1>Editar Medicion</h1>
+	<form id="update-form" th:object="${medicion}"
+				th:action="@{/medicion}" th:method="put"
+				th:data-list-url="@{/listMedicion}">
+        
+		<p>ID: <input type="number" th:field="${medicion.id}" readonly placeholder="ID" /></p>
+		
+		<p>Presion: <input type="number" th:field="${medicion.presion}" placeholder="Presion" /></p>
+					
+		<p>Fecha: <input type="text" th:field="${medicion.fecha}" placeholder="Fecha" /></p>
+		<p>Sensor:
+			<select id="sensorId" name="sensorId">
+				<option value="" th:selected="${medicion.sensor == null}">Sin sensor</option>
+				<option th:each="sensor : ${sensores}"
+						th:value="${sensor.id}"
+						th:text="${sensor.id}"
+						th:selected="${medicion.sensor != null and medicion.sensor.id == sensor.id}"></option>
+			</select>
+		</p>
+		<p id="update-error" role="alert" hidden></p>
+		<p><button class="boton" type="submit">Guardar cambios</button></p>
+	</form>
+	<a th:href="@{/listMedicion}">Atrás</a>
+			<script>
+				document.getElementById("update-form").addEventListener("submit", async function (event) {
+					event.preventDefault();
+
+					const form = event.currentTarget;
+					const values = new FormData(form);
+					const sensorId = values.get("sensorId");
+					const payload = {
+						id: Number(values.get("id")),
+						presion: Number(values.get("presion")),
+						fecha: values.get("fecha"),
+						sensor: sensorId ? { id: Number(sensorId) } : null
+					};
+					const errorMessage = document.getElementById("update-error");
+
+					try {
+						const response = await fetch(form.action, {
+							method: "PUT",
+							headers: { "Content-Type": "application/json" },
+							body: JSON.stringify(payload)
+						});
+
+						if (!response.ok) {
+							const details = await response.text();
+							throw new Error(details || "Error HTTP " + response.status);
+						}
+
+						window.location.assign(form.dataset.listUrl);
+					} catch (error) {
+						errorMessage.textContent = "No se pudo actualizar la medición: " + error.message;
+						errorMessage.hidden = false;
+					}
+				});
+			</script>
+</body>
+</html>

@@ -6,15 +6,15 @@ body {
     min-height: 100vh;
     margin: 0;
     padding: 48px 20px;
-    background: linear-gradient(135deg, #eef5ff, #f7f9fc 55%, #e8f4f1);
-    color: #233247;
+    background: linear-gradient(135deg, #fff3ed, #fffaf6 55%, #f9ebe4);
+    color: #4d3b38;
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
 h1 {
     width: min(100%, 560px);
     margin: 0 auto 22px;
-    color: #1d3553;
+    color: #713e42;
     font-size: clamp(1.7rem, 4vw, 2.2rem);
     font-weight: 700;
     text-align: center;
@@ -25,9 +25,9 @@ form {
     margin: 0 auto 18px;
     padding: 30px;
     background-color: #fff;
-    border: 1px solid #e3eaf2;
+    border: 1px solid #eadbd5;
     border-radius: 16px;
-    box-shadow: 0 14px 36px rgba(34, 57, 84, 0.1);
+    box-shadow: 0 14px 36px rgba(113, 62, 66, 0.10);
 }
 
 form p {
@@ -36,7 +36,7 @@ form p {
     justify-content: space-between;
     gap: 18px;
     margin: 0 0 20px;
-    color: #3e5066;
+    color: #715a54;
     font-size: 0.98rem;
     font-weight: 600;
 }
@@ -48,24 +48,26 @@ form p:last-child {
 }
 
 form input[type="text"],
+form input[type="number"],
 form select {
     width: min(65%, 330px);
     min-height: 44px;
     padding: 10px 12px;
-    border: 1px solid #cbd6e2;
+    border: 1px solid #dccac3;
     border-radius: 8px;
-    background-color: #fbfcfe;
-    color: #233247;
+    background-color: #fffdfb;
+    color: #4d3b38;
     font: inherit;
     font-weight: 400;
     transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 form input[type="text"]:focus,
+form input[type="number"]:focus,
 form select:focus {
-    border-color: #3478c8;
+    border-color: #c77e70;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(52, 120, 200, 0.16);
+    box-shadow: 0 0 0 3px rgba(199, 126, 112, 0.16);
 }
 
 form .boton {
@@ -73,7 +75,7 @@ form .boton {
     padding: 10px 18px;
     border: 0;
     border-radius: 8px;
-    background-color: #2874bd;
+    background-color: #a95d55;
     color: #fff;
     cursor: pointer;
     font: inherit;
@@ -82,36 +84,36 @@ form .boton {
 }
 
 form .boton:hover {
-    background-color: #1e5f9e;
+    background-color: #713e42;
     transform: translateY(-1px);
 }
 
 form .boton:focus-visible,
 body > a:focus-visible {
-    outline: 3px solid rgba(52, 120, 200, 0.45);
+    outline: 3px solid rgba(169, 93, 85, 0.40);
     outline-offset: 3px;
 }
 
 form .boton[type="reset"] {
-    background-color: #edf2f7;
-    color: #43566c;
+    background-color: #f3e9e4;
+    color: #715a54;
 }
 
 form .boton[type="reset"]:hover {
-    background-color: #dfe7ef;
+    background-color: #e8d8d1;
 }
 
 body > a {
     display: block;
     width: fit-content;
     margin: 0 auto;
-    color: #2874bd;
+    color: #a95d55;
     font-weight: 600;
     text-decoration: none;
 }
 
 body > a:hover {
-    color: #1e5f9e;
+    color: #713e42;
     text-decoration: underline;
 }
 
@@ -131,6 +133,7 @@ body > a:hover {
     }
 
     form input[type="text"],
+    form input[type="number"],
     form select {
         width: 100%;
     }
