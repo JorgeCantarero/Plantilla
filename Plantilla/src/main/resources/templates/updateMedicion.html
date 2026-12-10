@@ -5,10 +5,34 @@
 <meta charset="UTF-8" />
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta name="viewport" content="width=device-width" />
-<title>Editar Medicion</title>
+<title>Editar medición</title>
+<style>
+	:root { font-family: Inter, "Segoe UI", Arial, sans-serif; color: #292524; background: #fff7f7; }
+	* { box-sizing: border-box; }
+	body { min-height: 100vh; margin: 0; padding: 32px 18px; display: grid; place-items: center; background: radial-gradient(ellipse at top, #ffe4e6, #fff7f7 58%, #fff); }
+	main { width: min(100%, 620px); padding: clamp(26px, 5vw, 44px); border: 1px solid #fee2e2; border-radius: 22px; background: #fff; box-shadow: 0 24px 70px rgba(127, 29, 29, .12); }
+	.brand { display: flex; align-items: center; gap: 11px; margin-bottom: 34px; color: #292524; font-size: 1.05rem; font-weight: 800; letter-spacing: -.03em; }
+	.brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; color: #fff; background: linear-gradient(145deg, #ef4444, #991b1b); box-shadow: 0 6px 14px rgba(185, 28, 28, .22); }
+	.eyebrow { margin: 0 0 10px; color: #dc2626; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+	h1 { margin: 0 0 28px; color: #7f1d1d; font-size: clamp(2rem, 6vw, 2.7rem); letter-spacing: -.05em; }
+	form p { margin: 0 0 18px; color: #57534e; font-weight: 650; }
+	input:not([type="submit"]), select { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; border: 1px solid #e7d5d5; border-radius: 11px; color: #292524; background: #fff; font: inherit; }
+	input:focus, select:focus { border-color: #ef4444; outline: 3px solid #fee2e2; }
+	input[readonly] { color: #78716c; background: #f5f5f4; }
+	button, .back-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 17px; border: 1px solid transparent; border-radius: 11px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .18s ease, background .18s ease; }
+	button { color: #fff; background: #dc2626; }
+	button:hover { transform: translateY(-1px); background: #b91c1c; }
+	.back-link { margin-left: 8px; border-color: #fecaca; color: #b91c1c; background: #fff; }
+	.back-link:hover { background: #fff1f2; }
+	#update-error { padding: 12px; border: 1px solid #fecaca; border-radius: 10px; color: #991b1b; background: #fff1f2; }
+	:focus-visible { outline: 3px solid #fca5a5; outline-offset: 3px; }
+</style>
 </head>
 <body>
-	    <h1>Editar Medicion</h1>
+	    <main>
+			<div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>SmartStep</span></div>
+			<p class="eyebrow">Gestionar registro</p>
+			<h1>Editar medición</h1>
 			<form id="update-form" th:object="${medicion}"
 				th:action="@{/medicion}" th:method="put"
 				th:data-list-url="@{/listMedicion}" style="margin: 10px">
@@ -35,8 +59,9 @@
 				</p>
 				<p id="update-error" role="alert" hidden></p>
 				<button type="submit" >Guardar</button>
-					<a th:href="@{/listMedicion}" >Atras</a>
+					<a class="back-link" th:href="@{/listMedicion}" >Cancelar</a>
 			</form>
+		</main>
 			<script>
 				document.getElementById("update-form").addEventListener("submit", async function (event) {
 					event.preventDefault();

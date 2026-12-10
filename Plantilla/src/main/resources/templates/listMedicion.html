@@ -12,13 +12,44 @@
 <link
 	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
 	rel="stylesheet"></link>
+<style>
+	:root { font-family: Inter, "Segoe UI", Arial, sans-serif; color: #292524; background: #fff7f7; }
+	* { box-sizing: border-box; }
+	body { min-height: 100vh; margin: 0; padding: 34px 18px; background: radial-gradient(ellipse at top, #ffe4e6, #fff7f7 58%, #fff); }
+	.panel { max-width: 1120px; margin: 0 auto; overflow: hidden; border: 1px solid #fee2e2; border-radius: 20px; background: #fff; box-shadow: 0 24px 70px rgba(127, 29, 29, .12); }
+	.panel-default { border-color: #fee2e2; }
+	.panel-heading { display: flex; align-items: center; gap: 14px; padding: 22px 26px; border-bottom: 1px solid #fee2e2 !important; color: #7f1d1d !important; background: #fff !important; }
+	.brand-mark { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 13px; color: #fff; background: linear-gradient(145deg, #ef4444, #991b1b); box-shadow: 0 6px 14px rgba(185, 28, 28, .22); font-size: 1.1rem; }
+	.brand-name { display: block; color: #292524; font-size: .82rem; font-weight: 800; letter-spacing: .02em; }
+	.page-title { display: block; margin-top: 2px; color: #7f1d1d; font-size: 1.3rem; font-weight: 750; }
+	.panel-body { padding: 22px 26px; }
+	.table { margin: 0; }
+	.table > thead > tr > th { border-bottom: 2px solid #fecaca; color: #7f1d1d; background: #fff7f7; }
+	.table > tbody > tr > td { vertical-align: middle; }
+	.table-striped > tbody > tr:nth-of-type(odd) { background: #fffafa; }
+	.table-hover > tbody > tr:hover { background: #fff1f2; }
+	.btn { border: 0; border-radius: 9px; font-weight: 700; transition: transform .18s ease, background .18s ease; }
+	.btn:hover { transform: translateY(-1px); }
+	.btn-danger, .btn-success { color: #fff; background: #dc2626; }
+	.btn-danger:hover, .btn-success:hover { color: #fff; background: #b91c1c; }
+	.btn-primary { color: #b91c1c; background: #fee2e2; }
+	.btn-primary:hover { color: #991b1b; background: #fecaca; }
+	.panel-footer { display: flex; flex-wrap: wrap; gap: 10px; padding: 18px 26px; border-top: 1px solid #fee2e2; background: #fffafa; }
+	.alert { margin: 0 26px 18px; border-radius: 10px; }
+	@media (max-width: 600px) {
+		body { padding: 16px 10px; }
+		.panel-body { padding: 14px; }
+		.panel-heading, .panel-footer { padding-right: 18px; padding-left: 18px; }
+	}
+</style>
 <script
 	src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 </head>
 <body>
 	<div class="panel panel-default">
 		<div class="panel-heading">
-			<strong>Mediciones</strong>
+			<span class="brand-mark" aria-hidden="true">S</span>
+			<span><span class="brand-name">SmartStep</span><strong class="page-title">Mediciones</strong></span>
 		</div>
 		<div class="panel-body">
 			<div class="table-responsive">
@@ -27,7 +58,7 @@
 					<thead>
 						<tr>
                             <th>ID</th>
-							<th>Presion</th>
+							<th>Presión</th>
 							<th>Fecha</th>
 							<th>Sensor ID</th>
 							<th>Acciones</th>
@@ -76,8 +107,8 @@
 			<strong>Error </strong> Error al crear la medicion.
 		</div>
 		<div class="panel-footer">
-			<a class="btn btn-sm btn-success" th:href="@{/addMedicion}">Nueva Medicion</a> 
-            <a class="btn btn-sm btn-primary" th:href="@{/}">Atrás</a>
+			<a class="btn btn-sm btn-success" th:href="@{/addMedicion}">Nueva medición</a>
+			<a class="btn btn-sm btn-primary" th:href="@{/}">Volver al inicio</a>
 		</div>
 	</div>
 	<script>
