@@ -7,60 +7,79 @@
 <meta name="viewport" content="width=device-width" />
 <title>Editar medición</title>
 <style>
-	:root { font-family: Inter, "Segoe UI", Arial, sans-serif; color: #292524; background: #fff7f7; }
+	:root { font-family: Inter, "Segoe UI", Arial, sans-serif; color: #292524; background: #fafafa; }
 	* { box-sizing: border-box; }
-	body { min-height: 100vh; margin: 0; padding: 32px 18px; display: grid; place-items: center; background: radial-gradient(ellipse at top, #ffe4e6, #fff7f7 58%, #fff); }
-	main { width: min(100%, 620px); padding: clamp(26px, 5vw, 44px); border: 1px solid #fee2e2; border-radius: 22px; background: #fff; box-shadow: 0 24px 70px rgba(127, 29, 29, .12); }
-	.brand { display: flex; align-items: center; gap: 11px; margin-bottom: 34px; color: #292524; font-size: 1.05rem; font-weight: 800; letter-spacing: -.03em; }
-	.brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; color: #fff; background: linear-gradient(145deg, #ef4444, #991b1b); box-shadow: 0 6px 14px rgba(185, 28, 28, .22); }
-	.eyebrow { margin: 0 0 10px; color: #dc2626; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-	h1 { margin: 0 0 28px; color: #7f1d1d; font-size: clamp(2rem, 6vw, 2.7rem); letter-spacing: -.05em; }
-	form p { margin: 0 0 18px; color: #57534e; font-weight: 650; }
-	input:not([type="submit"]), select { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; border: 1px solid #e7d5d5; border-radius: 11px; color: #292524; background: #fff; font: inherit; }
-	input:focus, select:focus { border-color: #ef4444; outline: 3px solid #fee2e2; }
+	body { min-height: 100vh; margin: 0; padding: 48px 20px; background: radial-gradient(ellipse at 85% 5%, #fee2e2 0, transparent 34%), #fafafa; }
+	main { position: relative; width: min(100%, 760px); margin: 0 auto; overflow: hidden; border: 1px solid #e7e5e4; border-radius: 24px; background: #fff; box-shadow: 0 24px 65px rgba(41, 37, 36, .09); }
+	main::before { position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, #991b1b, #ef4444, #fca5a5); content: ""; }
+	.card-header { padding: 32px clamp(24px, 5vw, 48px) 25px; border-bottom: 1px solid #f0eeec; }
+	.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; color: #292524; font-size: 1rem; font-weight: 800; letter-spacing: -.03em; }
+	.brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; color: #fff; background: linear-gradient(145deg, #ef4444, #991b1b); box-shadow: 0 5px 12px rgba(185, 28, 28, .2); }
+	.eyebrow { margin: 0 0 8px; color: #dc2626; font-size: .72rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+	h1 { margin: 0; color: #292524; font-size: clamp(1.8rem, 5vw, 2.3rem); letter-spacing: -.045em; }
+	.subtitle { margin: 9px 0 0; color: #78716c; font-size: .96rem; line-height: 1.6; }
+	form { padding: 28px clamp(24px, 5vw, 48px) 32px; }
+	.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px 18px; }
+	.field { min-width: 0; margin: 0; color: #44403c; font-size: .88rem; font-weight: 700; }
+	.field-id { grid-column: 1 / -1; }
+	.field label { display: block; }
+	input:not([type="submit"]), select { display: block; width: 100%; height: 48px; margin-top: 8px; padding: 0 14px; border: 1px solid #d6d3d1; border-radius: 11px; color: #292524; background: #fff; font: inherit; font-weight: 500; transition: border-color .18s ease, box-shadow .18s ease; }
+	input:focus, select:focus { border-color: #ef4444; outline: 0; box-shadow: 0 0 0 4px #fee2e2; }
 	input[readonly] { color: #78716c; background: #f5f5f4; }
-	button, .back-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 17px; border: 1px solid transparent; border-radius: 11px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .18s ease, background .18s ease; }
-	button { color: #fff; background: #dc2626; }
-	button:hover { transform: translateY(-1px); background: #b91c1c; }
-	.back-link { margin-left: 8px; border-color: #fecaca; color: #b91c1c; background: #fff; }
-	.back-link:hover { background: #fff1f2; }
-	#update-error { padding: 12px; border: 1px solid #fecaca; border-radius: 10px; color: #991b1b; background: #fff1f2; }
+	input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+	input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
+	.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; padding-top: 22px; border-top: 1px solid #f0eeec; }
+	button, .back-link { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 19px; border: 1px solid transparent; border-radius: 11px; font: inherit; font-size: .9rem; font-weight: 750; text-decoration: none; cursor: pointer; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+	button { color: #fff; background: #c81e1e; box-shadow: 0 5px 12px rgba(185, 28, 28, .17); }
+	button:hover { transform: translateY(-1px); background: #991b1b; box-shadow: 0 8px 16px rgba(185, 28, 28, .2); }
+	.back-link { border-color: #e7e5e4; color: #57534e; background: #fff; }
+	.back-link:hover { border-color: #fecaca; color: #b91c1c; background: #fff7f7; }
+	#update-error { grid-column: 1 / -1; margin: 0; padding: 12px; border: 1px solid #fecaca; border-radius: 10px; color: #991b1b; background: #fff1f2; }
 	:focus-visible { outline: 3px solid #fca5a5; outline-offset: 3px; }
+	@media (max-width: 560px) {
+		body { padding: 24px 12px; }
+		.card-header { padding-top: 27px; }
+		.field-grid { grid-template-columns: 1fr; }
+		.field-id { grid-column: auto; }
+		form { padding-top: 22px; }
+		.actions > * { flex: 1; }
+	}
 </style>
 </head>
 <body>
 	    <main>
+		<header class="card-header">
 			<div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>SmartStep</span></div>
-			<p class="eyebrow">Gestionar registro</p>
+			<p class="eyebrow">Mediciones · Edición</p>
 			<h1>Editar medición</h1>
-			<form id="update-form" th:object="${medicion}"
-				th:action="@{/medicion}" th:method="put"
-				th:data-list-url="@{/listMedicion}" style="margin: 10px">
-        
-				<p><label>ID</label> <input type="number"
-									th:field="${medicion.id}"
-									autofocus="autofocus" readonly placeholder="ID"/></p>
-		
-				<p><label>Presion</label> <input type="number"
-									th:field="${medicion.presion}"
-									autofocus="autofocus" placeholder="Presion"/> </p>
-					
-				<p><label>Fecha</label> <input type="text"
-									th:field="${medicion.fecha}"
-									autofocus="autofocus" placeholder="Fecha"  /></p>
-                <p><label for="sensorId">Sensor ID</label>
+			<p class="subtitle">Actualiza los datos del registro y guarda los cambios.</p>
+		</header>
+		<form id="update-form" th:object="${medicion}"
+			th:action="@{/medicion}" th:method="put"
+			th:data-list-url="@{/listMedicion}">
+			<div class="field-grid">
+				<p class="field field-id"><label for="id">ID de medición</label>
+					<input type="number" th:field="${medicion.id}" readonly placeholder="ID" /></p>
+				<p class="field"><label for="presion">Presión</label>
+					<input type="number" th:field="${medicion.presion}" autofocus placeholder="Presión" /></p>
+				<p class="field"><label for="fecha">Fecha</label>
+					<input type="text" th:field="${medicion.fecha}" placeholder="Fecha" /></p>
+				<p class="field"><label for="sensorId">Sensor</label>
 					<select id="sensorId" name="sensorId">
 						<option value="" th:selected="${medicion.sensor == null}">Sin sensor</option>
 						<option th:each="sensor : ${sensores}"
-								th:value="${sensor.id}"
-								th:text="${sensor.id}"
-								th:selected="${medicion.sensor != null and medicion.sensor.id == sensor.id}"></option>
+							th:value="${sensor.id}"
+							th:text="${sensor.id}"
+							th:selected="${medicion.sensor != null and medicion.sensor.id == sensor.id}"></option>
 					</select>
 				</p>
 				<p id="update-error" role="alert" hidden></p>
-				<button type="submit" >Guardar</button>
-					<a class="back-link" th:href="@{/listMedicion}" >Cancelar</a>
-			</form>
+			</div>
+			<div class="actions">
+				<button type="submit">Guardar cambios</button>
+				<a class="back-link" th:href="@{/listMedicion}">Cancelar</a>
+			</div>
+		</form>
 		</main>
 			<script>
 				document.getElementById("update-form").addEventListener("submit", async function (event) {
