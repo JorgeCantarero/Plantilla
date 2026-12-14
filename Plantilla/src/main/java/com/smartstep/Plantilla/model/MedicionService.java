@@ -28,14 +28,26 @@ public class MedicionService {
     }
 
     public void eliminarMedicion(int id) {
+        if (!repositoryMedicion.existsById(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "No se encontró la medición");
+        }
         repositoryMedicion.deleteById(id);
     }
 
     public void eliminarMedicion(Medicion medicion) {
+        if (!repositoryMedicion.existsById(medicion.getId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "No se encontró la medición");
+        }
         repositoryMedicion.delete(medicion);
     }
 
     public void actualizarMedicion(Medicion medicion) {
+        if (!repositoryMedicion.existsById(medicion.getId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "No se encontró la medición");
+        }
         Medicion existente = repositoryMedicion.findById(medicion.getId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "No se encontró la medición"));

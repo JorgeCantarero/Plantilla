@@ -22,6 +22,9 @@ public class SensorService {
     }
 
     public void eliminarSensor(int id) {
+        if (!repositorySensor.existsById(id)) {
+            throw new RuntimeException("No se encontró el sensor");
+        }
         repositorySensor.deleteById(id);
     }
 
