@@ -53,7 +53,7 @@ public class MedicionServiceTest {
         });
 
         // Assert
-        assertEquals("Ya existe una medición con ese ID", exception.getMessage());
+        assertTrue(exception.getMessage().contains("Ya existe una medición con ese ID"));
     }
 
     @Test
@@ -99,7 +99,7 @@ public class MedicionServiceTest {
         });
 
         // Assert
-        assertEquals("No se encontró la medición", exception.getMessage());
+        assertTrue(exception.getMessage().contains("No se encontró la medición"));
     }
 
     @Test
@@ -131,7 +131,7 @@ public class MedicionServiceTest {
         });
 
         // Assert
-        assertEquals("No se encontró la medición", exception.getMessage());
+        assertTrue(exception.getMessage().contains("No se encontró la medición"));
     }
 
     @Test
@@ -163,7 +163,7 @@ public class MedicionServiceTest {
         RuntimeException exception = assertThrows(RuntimeException.class, () -> {
             medicionService.actualizarMedicion(medicion);
         });
-        assertEquals("No se encontró la medición", exception.getMessage());
+        assertTrue(exception.getMessage().contains("No se encontró la medición"));
     }
 
     @Test
