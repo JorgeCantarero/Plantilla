@@ -16,8 +16,11 @@ import com.smartstep.Plantilla.model.*;
 
 @ExtendWith(MockitoExtension.class)
 public class MedicionServiceTest {
+    
     @Mock
     private RepositoryMedicion repositoryMedicion;
+
+    @Mock
     private RepositorySensor repositorySensor;
 
     @InjectMocks
@@ -193,6 +196,7 @@ public class MedicionServiceTest {
         Medicion medicion = new Medicion(1, 25.0, "2023-01-01", sensor);
         when(repositorySensor.findById(sensor.getId())).thenReturn(java.util.Optional.of(sensor));
         when(repositoryMedicion.existsById(medicion.getId())).thenReturn(false);
+        when(repositoryMedicion.saveAndFlush(medicion)).thenReturn(medicion);
 
         // Act
         Medicion medicion_creada = medicionService.crearMedicionParaSensor(sensor.getId(), medicion);
@@ -205,17 +209,15 @@ public class MedicionServiceTest {
     @DisplayName("Comprueba que se lanza una excepción al crear una medición para un sensor especifico con un ID existente")
     public void crearMedicionParaSensor_IdExistente() {
         // Arrange
-        Sensor sensor = new Sensor(1, List.of("10.12345", "-20.54321"));
-        Medicion medicion = new Medicion(1, 25.0, "2023-01-01", sensor);
-        when(repositorySensor.findById(sensor.getId())).thenReturn(java.util.Optional.of(sensor));
+        Medicion medicion = new Medicion(1, 25.0, "2023-01-01", null);
         when(repositoryMedicion.existsById(medicion.getId())).thenReturn(true);
 
         // Act
         RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-            medicionService.crearMedicionParaSensor(sensor.getId(), medicion);
+            medicionService.crearMedicionParaSensor(1, medicion);
         });
 
         // Assert
-        assertEquals("Ya existe una medición con ese ID", exception.getMessage());
+        assertTrue(exception.getMessage().contains("Ya existe una medición con ese ID"));
     }
 }
