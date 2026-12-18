@@ -138,7 +138,7 @@ public class MedicionServiceTest {
     }
 
     @Test
-    @DisplayName("actualizar medición si no existe el sensor")
+    @DisplayName("actualizar medición correctamente")
     public void actualizarMedicion_Correcto() {
         // Arrange
         Sensor sensor = new Sensor(1, List.of("10.12345", "-20.54321"));
@@ -152,6 +152,26 @@ public class MedicionServiceTest {
 
         // Assert
         verify(repositoryMedicion).saveAndFlush(medicion);
+    }
+
+    @Test
+    @DisplayName("actualizar medición sin sensor")
+    public void actualizarMedicion_SensorNulo() {
+        // Arrange
+        Medicion existente = new Medicion(1, 20.0, "2022-12-31", new Sensor(1, List.of("10.12345", "-20.54321")));
+        Medicion medicion = new Medicion(1, 25.0, "2023-01-01", null);
+        when(repositoryMedicion.existsById(medicion.getId())).thenReturn(true);
+        when(repositoryMedicion.findById(medicion.getId())).thenReturn(java.util.Optional.of(existente));
+
+        // Act
+        medicionService.actualizarMedicion(medicion);
+
+        // Assert
+        assertNull(existente.getSensor());
+        assertEquals(25.0, existente.getPresion());
+        assertEquals("2023-01-01", existente.getFecha());
+        verify(repositorySensor, never()).findById(anyInt());
+        verify(repositoryMedicion).saveAndFlush(existente);
     }
 
     @Test
