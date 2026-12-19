@@ -11,6 +11,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.smartstep.Plantilla.model.*;
 
@@ -190,6 +192,45 @@ public class MedicionServiceTest {
     }
 
     @Test
+    @DisplayName("actualizar medición lanza 404 si findById no encuentra la medición")
+    public void actualizarMedicion_FindByIdSinResultado() {
+        // Arrange
+        Medicion medicion = new Medicion(1, 25.0, "2023-01-01", null);
+        when(repositoryMedicion.existsById(medicion.getId())).thenReturn(true);
+        when(repositoryMedicion.findById(medicion.getId())).thenReturn(java.util.Optional.empty());
+
+        // Act
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+                () -> medicionService.actualizarMedicion(medicion));
+
+        // Assert
+        assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
+        assertEquals("No se encontró la medición", exception.getReason());
+    }
+
+    @Test
+    @DisplayName("actualizar medición lanza 404 si no encuentra el sensor")
+    public void actualizarMedicion_SensorFindByIdSinResultado() {
+        // Arrange
+        Sensor sensorSolicitado = new Sensor(2, List.of("10.12345", "-20.54321"));
+        Medicion medicionExistente = new Medicion(1, 20.0, "2022-12-31",
+                new Sensor(1, List.of("10.12345", "-20.54321")));
+        Medicion medicion = new Medicion(1, 25.0, "2023-01-01", sensorSolicitado);
+        when(repositoryMedicion.existsById(medicion.getId())).thenReturn(true);
+        when(repositoryMedicion.findById(medicion.getId()))
+                .thenReturn(java.util.Optional.of(medicionExistente));
+        when(repositorySensor.findById(sensorSolicitado.getId())).thenReturn(java.util.Optional.empty());
+
+        // Act
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+                () -> medicionService.actualizarMedicion(medicion));
+
+        // Assert
+        assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
+        assertEquals("No se encontró el sensor", exception.getReason());
+    }
+
+    @Test
     @DisplayName("obtener todos las mediciones")
     public void obtenerTodasLasMediciones_Correcto() {
         // Arrange
@@ -239,5 +280,22 @@ public class MedicionServiceTest {
 
         // Assert
         assertTrue(exception.getMessage().contains("Ya existe una medición con ese ID"));
+    }
+
+    @Test
+    @DisplayName("crear medición lanza 404 si no encuentra el sensor")
+    public void crearMedicionParaSensor_SensorFindByIdSinResultado() {
+        // Arrange
+        Medicion medicion = new Medicion(1, 25.0, "2023-01-01", null);
+        when(repositoryMedicion.existsById(medicion.getId())).thenReturn(false);
+        when(repositorySensor.findById(1)).thenReturn(java.util.Optional.empty());
+
+        // Act
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+                () -> medicionService.crearMedicionParaSensor(1, medicion));
+
+        // Assert
+        assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
+        assertEquals("No se encontró el sensor", exception.getReason());
     }
 }
